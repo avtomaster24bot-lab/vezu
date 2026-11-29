@@ -1170,8 +1170,8 @@
     b.id = 'goloschip';
     b.className = 'golos-chip';
     b.setAttribute('data-open-golos', '');
-    b.setAttribute('aria-label', 'Открыть ВЕЗУ Голос — заказ машины голосом и кнопками');
-    b.innerHTML = '🎙 ВЕЗУ Голос';
+    b.setAttribute('aria-label', 'Открыть ВЕЗУ — груз — заказ машины голосом и кнопками');
+    b.innerHTML = '🎙 ВЕЗУ — груз';
     var city = document.getElementById('citychip');
     if (city && city.parentNode === actions) actions.insertBefore(b, city);
     else actions.insertBefore(b, actions.firstChild);
@@ -1297,7 +1297,7 @@
     var html = '' +
       '<section class="set-sec" id="set-golos">' +
         '<div class="set-golos-card">' +
-          '<p class="set-golos-title">🎙 ВЕЗУ Голос — заказ машины голосом и кнопками</p>' +
+          '<p class="set-golos-title">🎙 ВЕЗУ — груз — заказ машины голосом и кнопками</p>' +
           '<button type="button" class="btn btn-grad btn-block" data-open-golos>Открыть</button>' +
         '</div>' +
       '</section>' +
