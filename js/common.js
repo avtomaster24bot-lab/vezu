@@ -1123,22 +1123,58 @@
     paintCityChip();
   }
   function paintCityUi() { paintCityDisplays(); }
-  function ensureCityChip() {
-    if (document.getElementById('citychip')) return;
+  var GOLOS_URL = 'https://avtomaster24bot-lab.github.io/vezu-golos/';
+  function openGolos() { location.href = GOLOS_URL; }
+  function headerActionsHost() {
     var wrap = document.querySelector('header.top .wrap');
-    if (!wrap) return;
-    if (document.querySelector('main.admin, #adm, main.tarify, .legal')) return;
-    if (!document.querySelector('[data-city-display], [data-city-pick], main.app, main.catalog, #build, .build')) return;
+    if (!wrap) return null;
+    if (document.querySelector('main.admin, #adm, main.tarify, .legal')) return null;
+    if (!document.querySelector('[data-city-display], [data-city-pick], main.app, main.catalog, #build, .build')) return null;
+    return wrap;
+  }
+  function ensureHeaderActions() {
+    var wrap = headerActionsHost();
+    if (!wrap) return null;
+    var actions = wrap.querySelector('.top-actions');
+    if (!actions) {
+      actions = document.createElement('div');
+      actions.className = 'top-actions';
+      var nav = wrap.querySelector('.topnav, .lang');
+      var city = document.getElementById('citychip');
+      if (city && city.parentNode === wrap) wrap.insertBefore(actions, city);
+      else if (nav) wrap.insertBefore(actions, nav);
+      else wrap.appendChild(actions);
+      if (city && city.parentNode === wrap) actions.appendChild(city);
+    }
+    return actions;
+  }
+  function ensureCityChip() {
+    if (document.getElementById('citychip')) { ensureHeaderActions(); return; }
+    var actions = ensureHeaderActions();
+    if (!actions) return;
     var b = document.createElement('button');
     b.type = 'button';
     b.id = 'citychip';
     b.className = 'city-chip';
     b.setAttribute('data-open-city', '');
     b.innerHTML = '📍 <span data-city-chip-name>Выбрать город</span> <span class="city-chip-c" aria-hidden="true">▾</span>';
-    var nav = wrap.querySelector('.topnav, .lang');
-    if (nav) wrap.insertBefore(b, nav);
-    else wrap.appendChild(b);
+    actions.appendChild(b);
     paintCityChip();
+  }
+  function ensureGolosChip() {
+    if (document.getElementById('goloschip')) return;
+    var actions = ensureHeaderActions();
+    if (!actions) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.id = 'goloschip';
+    b.className = 'golos-chip';
+    b.setAttribute('data-open-golos', '');
+    b.setAttribute('aria-label', 'Открыть ВЕЗУ Голос — заказ машины голосом и кнопками');
+    b.innerHTML = '🎙 ВЕЗУ Голос';
+    var city = document.getElementById('citychip');
+    if (city && city.parentNode === actions) actions.insertBefore(b, city);
+    else actions.insertBefore(b, actions.firstChild);
   }
 
   function openCitySheet() {
@@ -1259,6 +1295,12 @@
     var city = getCity();
     var langNow = (window.VEZU && VEZU.lang && VEZU.lang()) || savedLang();
     var html = '' +
+      '<section class="set-sec" id="set-golos">' +
+        '<div class="set-golos-card">' +
+          '<p class="set-golos-title">🎙 ВЕЗУ Голос — заказ машины голосом и кнопками</p>' +
+          '<button type="button" class="btn btn-grad btn-block" data-open-golos>Открыть</button>' +
+        '</div>' +
+      '</section>' +
       '<section class="set-sec" id="set-city">' +
         '<h3>Город</h3>' +
         '<p class="muted">Один город на всё приложение: лента, заказ и список водителей. Меняется здесь или по нажатию на город в шапке.</p>' +
@@ -1332,11 +1374,14 @@
   }
   function initCityUi() {
     ensureCityChip();
+    ensureGolosChip();
     paintCityUi();
     var go = function () { paintCityUi(); maybePromptCity(); };
     if (isDriver()) loadDriverCity().then(go); else go();
   }
   document.addEventListener('click', function (e) {
+    var golosBtn = e.target.closest && e.target.closest('[data-open-golos]');
+    if (golosBtn) { e.preventDefault(); e.stopPropagation(); openGolos(); return; }
     var cityBtn = e.target.closest && e.target.closest('[data-open-city], #citychip');
     if (cityBtn) { e.preventDefault(); e.stopPropagation(); openCitySheet(); return; }
     var b = e.target.closest && e.target.closest('[data-open-settings]');

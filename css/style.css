@@ -759,11 +759,30 @@ ol.inst li{color:var(--ink)}
 .city-chip [data-city-chip-name]{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .city-chip-c{opacity:.7;font-size:11px}
 .city-chip.is-empty{background:rgba(255,143,112,.22)}
+.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-left:auto;min-width:0;flex:1 1 auto}
+.top-actions .city-chip{margin-left:0}
+.golos-chip{display:inline-flex;align-items:center;flex:0 0 auto;min-height:36px;padding:6px 10px;border:0;border-radius:999px;background:linear-gradient(115deg,rgba(143,124,255,.38),rgba(79,209,255,.22));color:inherit;font:inherit;font-weight:750;font-size:14px;cursor:pointer;line-height:1.2;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.golos-chip:active{transform:scale(.97)}
+@media (max-width:560px){
+  .top:has(#goloschip) .inst-top{display:none}
+  .top:has(#goloschip) .topnav>a:not(.btn){display:none}
+}
 @media (max-width:440px){
   .city-chip{font-size:13px;padding:6px 8px;max-width:min(52vw,200px)}
   .topnav>a:not(.btn){display:none}
   .top:has(#citychip) .inst-top{display:none}
+  .golos-chip{font-size:13px;padding:6px 8px}
 }
+@media (max-width:390px){
+  .top .wrap{gap:8px;padding-left:12px;padding-right:12px}
+  .top:has(#goloschip) .logo{gap:8px;font-size:20px}
+  .top:has(#goloschip) .logo svg{width:28px;height:28px}
+  .golos-chip{font-size:12px;padding:5px 8px;min-height:32px}
+  .top-actions .city-chip{font-size:12px;padding:5px 7px;max-width:min(42vw,150px);min-height:32px}
+}
+.set-golos-card{display:grid;gap:12px;padding:16px;border-radius:20px;border:1px solid rgba(143,124,255,.45);background:linear-gradient(135deg,rgba(143,124,255,.22),rgba(79,209,255,.12) 60%,rgba(255,143,112,.1))}
+.set-golos-title{margin:0;font-size:17px;font-weight:800;line-height:1.35;letter-spacing:-.02em}
+.set-golos-card .btn{margin-top:0}
 .city-compact > .city-chips,
 .city-compact > .city-other,
 .city-compact > [data-city-gps],
